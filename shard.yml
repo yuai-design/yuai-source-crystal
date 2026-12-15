@@ -1,0 +1,14 @@
+name: yuai
+version: 0.1.0
+authors:
+  - Yuai Design
+
+description: |
+  Crystal host bindings (via libyuai C FFI) and `yuai-codegen-crystal` plugin for Yuai.
+
+targets:
+  yuai-codegen-crystal:
+    main: src/yuai/codegen_cli.cr
+
+crystal: ">= 1.10.0"
+license: MIT
