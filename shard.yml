@@ -1,10 +1,10 @@
-name: yuai
+name: yuai-source-crystal
 version: 0.1.0
 authors:
   - Yuai Design
 
 description: |
-  Crystal host bindings (via libyuai C FFI) and `yuai-codegen-crystal` plugin for Yuai.
+  Crystal VM host bindings (via libyuai C FFI), source provider abstractions, and `yuai-codegen-crystal` plugin for Yuai.
 
 targets:
   yuai-codegen-crystal:
