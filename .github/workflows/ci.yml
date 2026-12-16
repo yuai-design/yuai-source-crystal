@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout yuai-source-crystal
+        uses: actions/checkout@v4
+        with:
+          path: yuai-source-crystal
+
+      - name: Checkout yuai
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai
+          path: yuai
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+
+      - name: Build libyuai
+        run: cargo build --release --manifest-path yuai/Cargo.toml
+
+      - name: Run Crystal specs
+        working-directory: yuai-source-crystal
+        env:
+          LIBRARY_PATH: ${{ github.workspace }}/yuai/target/release
+          LD_LIBRARY_PATH: ${{ github.workspace }}/yuai/target/release
+        run: crystal spec
