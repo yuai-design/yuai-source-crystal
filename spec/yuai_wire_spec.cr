@@ -2,6 +2,7 @@ require "spec"
 require "../src/yuai"
 
 SRC = <<-YUAI
+use generic.*
 source Greeter {
   query greeting(name: String) : String
   command rename(next: String) : Result(String, String) invalidates [greeting]
